@@ -100,6 +100,8 @@
     .brand-name span{font-size:.62rem;font-weight:700;letter-spacing:.08em;color:var(--green)}
     header:not(.scrolled) .brand-name b{color:#fff}
     header:not(.scrolled) .brand-name span{color:#9fe0b4}
+    .brand-name small{font-size:.56rem;font-weight:500;letter-spacing:.05em;color:var(--ink-soft);margin-top:4px;opacity:.85;font-variant-numeric:tabular-nums;white-space:nowrap}
+    header:not(.scrolled) .brand-name small{color:#fff;opacity:.62}
     .nav-links{display:flex;gap:24px;align-items:center}
     .nav-links a{font-size:.92rem;font-weight:600;color:#dbe6f5;position:relative;padding:6px 0}
     header.scrolled .nav-links a{color:var(--ink-soft)}
@@ -113,6 +115,13 @@
     .radar-btn:hover{transform:translateY(-2px)}
     .radar-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:radarPing 2s infinite}
     @keyframes radarPing{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+    /* Botão Como chegar (Google Maps) */
+    .map-btn{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.86rem;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;backdrop-filter:blur(4px);transition:.25s;white-space:nowrap}
+    .map-btn svg{flex:none;color:#7ee2a8}
+    header.scrolled .map-btn{border-color:var(--line);background:#fff;color:var(--navy)}
+    header.scrolled .map-btn svg{color:var(--green)}
+    .map-btn:hover{transform:translateY(-2px)}
+    .nav-links a.nav-map{display:none}
     .burger{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px;border-radius:10px}
     .burger span{display:block;width:22px;height:2px;background:#fff;margin:5px auto;transition:.3s;border-radius:2px}
     header.scrolled .burger span{background:var(--navy)}
@@ -271,12 +280,30 @@
     .foot-links a:hover{color:#7ee2a8}
     .foot-contact li{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;font-size:.88rem}
     .foot-contact svg{flex:none;margin-top:3px;color:#7ee2a8}
+    .foot-cnpj{margin-top:10px;font-size:.8rem;color:#8296b0;font-variant-numeric:tabular-nums}
     .copyright{text-align:center;padding-top:24px;font-size:.8rem;color:#6b7f99}
     /* ============ WHATSAPP ============ */
     .wa-float{position:fixed;right:22px;bottom:22px;z-index:70;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.5);transition:.3s;animation:waPulse 2.6s infinite}
     .wa-float:hover{transform:scale(1.1)}
     @keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
     /* ============ RESPONSIVO ============ */
+    /* Cabeçalho: compacta espaçamentos e, em telas menores, reduz "Como chegar" ao ícone */
+    @media(max-width:1469px){
+      .nav{gap:14px}
+      .nav-links{gap:16px}
+      .nav-links a{font-size:.88rem}
+      .nav-right{gap:8px}
+      .radar-btn{padding:10px 13px}
+      .nav-cta{padding:10px 15px}
+      .map-btn{padding:10px 12px}
+    }
+    @media(max-width:1351px){
+      .map-btn .lbl{display:none}
+      .map-btn{padding:10px 11px}
+    }
+    @media(max-width:1200px){
+      .radar-btn span.lbl{display:none}
+    }
     @media(max-width:1000px){
       .steps{grid-template-columns:1fr 1fr}
       .why-grid{grid-template-columns:1fr 1fr}
@@ -300,6 +327,9 @@
       .burger.open span:nth-child(2){opacity:0}
       .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
       .nav-cta{display:none}
+      .map-btn{display:none}
+      .nav-links a.nav-map{display:inline-flex;align-items:center;gap:9px}
+      .nav-links a.nav-map svg{color:#7ee2a8}
     }
   </style>
 </head>
@@ -319,6 +349,7 @@
       <span class="brand-name">
         <b>JM ENGENHARIA</b>
         <span>E CONSULTORIA AMBIENTAL</span>
+        <small>CNPJ 70.294.500/0001-69</small>
       </span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
@@ -328,6 +359,7 @@
       <a href="#porque">Por que a JM</a>
       <a href="#jm-clima">Clima</a>
       <a href="#contato">Contato</a>
+      <a class="nav-map" href="https://www.google.com/maps/place/J%26M+Engenharia+e+Consultoria+Ambiental/@-29.9097826,-51.1844844,1017m/data=!3m2!1e3!4b1!4m6!3m5!1s0x95197beed957a0f1:0x2a3cf18038a350ac!8m2!3d-29.9097826!4d-51.1844844!16s%2Fg%2F11_098v2dk?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg> Como chegar na JM</a>
     </nav>
     <div class="nav-right">
       <button class="radar-btn" id="radarBtn" aria-label="Abrir Radar JM — atualizações da semana">
@@ -338,6 +370,10 @@
       <a class="btn btn-primary nav-cta" href="https://wa.me/5551993030372?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20JM%20Engenharia%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97s-.47-.15-.67.15-.77.97-.94 1.17-.35.22-.64.07a8.1 8.1 0 0 1-2.39-1.47 8.9 8.9 0 0 1-1.65-2.05c-.17-.3 0-.46.13-.61s.3-.35.45-.52a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.52c-.07-.15-.67-1.62-.92-2.22s-.49-.5-.67-.51h-.57a1.1 1.1 0 0 0-.8.37A3.34 3.34 0 0 0 6 9.25a5.8 5.8 0 0 0 1.22 3.08 13.3 13.3 0 0 0 5.1 4.5c.71.3 1.27.49 1.7.63a4.1 4.1 0 0 0 1.88.12 3.07 3.07 0 0 0 2-1.42 2.5 2.5 0 0 0 .18-1.42c-.08-.13-.28-.2-.58-.34M12.05 21.79h-.01a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 1 1 8.38 4.63m8.4-18.25A11.82 11.82 0 0 0 1.86 17.5L.19 23.6l6.25-1.64a11.8 11.8 0 0 0 5.6 1.43A11.83 11.83 0 0 0 20.45 3.54"/></svg>
         Fale conosco
+      </a>
+      <a class="map-btn" aria-label="Como chegar na JM — abrir no Google Maps" href="https://www.google.com/maps/place/J%26M+Engenharia+e+Consultoria+Ambiental/@-29.9097826,-51.1844844,1017m/data=!3m2!1e3!4b1!4m6!3m5!1s0x95197beed957a0f1:0x2a3cf18038a350ac!8m2!3d-29.9097826!4d-51.1844844!16s%2Fg%2F11_098v2dk?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" title="Abrir a localização da JM no Google Maps">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg>
+        <span class="lbl">Como chegar na JM</span>
       </a>
       <button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
     </div>
@@ -1421,6 +1457,7 @@
           <div><b>JM ENGENHARIA<br>E CONSULTORIA AMBIENTAL</b><span>SOLUÇÕES SUSTENTÁVEIS</span></div>
         </div>
         <p>Inteligência territorial e ambiental para governos e empresas decidirem com segurança.</p>
+        <p class="foot-cnpj">CNPJ 70.294.500/0001-69</p>
       </div>
       <div>
         <h4>Navegação</h4>
