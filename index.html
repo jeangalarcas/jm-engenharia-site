@@ -90,7 +90,10 @@
     @keyframes tickmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
     /* ============ HEADER ============ */
     header{position:fixed;top:36px;left:0;right:0;z-index:60;transition:.3s;padding:12px 0}
-    header.scrolled{background:rgba(255,255,255,.93);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(13,35,66,.08);padding:7px 0}
+    /* Fundo e desfoque ficam no ::before: backdrop-filter no próprio header prenderia o menu mobile (position:fixed) dentro da barra */
+    header::before{content:"";position:absolute;inset:0;z-index:-1;transition:.3s}
+    header.scrolled{box-shadow:0 2px 20px rgba(13,35,66,.08);padding:7px 0}
+    header.scrolled::before{background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
     .nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
     .brand{display:flex;align-items:center;gap:10px}
     .brand img{height:48px;width:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.3))}
@@ -323,6 +326,7 @@
       .nav-links.open{transform:none}
       .nav-links a{color:#fff!important;font-size:1.15rem}
       .burger{display:block;position:relative;z-index:80}
+      header .burger.open span{background:#fff}
       .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
       .burger.open span:nth-child(2){opacity:0}
       .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
