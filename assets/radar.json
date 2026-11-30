@@ -1,12 +1,26 @@
 {
-  "atualizado": "2026-11-26",
+  "atualizado": "2026-11-30",
   "itens": [
     {
       "tag": "Lei",
-      "titulo": "Começa nesta sexta (27/11), no plenário virtual do STF, o julgamento das ADIs 7.913, 7.916 e 7.919 e da ADC 102, que decidem a constitucionalidade da Lei Geral do Licenciamento Ambiental (Lei 15.190/2025) e da Licença Ambiental Especial (Lei 15.300/2025); a sessão virtual vai até 4 de dezembro e a ABRAMPA pede julgamento presencial e audiência pública",
-      "fonte": "ABRAMPA",
+      "titulo": "STF retira de pauta o julgamento das ADIs 7.913, 7.916 e 7.919 e da ADC 102, que começaria no plenário virtual em 27/11 e decidirá a constitucionalidade da Lei Geral do Licenciamento Ambiental (Lei 15.190/2025) e da Licença Ambiental Especial (Lei 15.300/2025); sem nova data marcada, a ABRAMPA entregou aos ministros carta assinada por 312 membros do Ministério Público pedindo julgamento presencial",
+      "fonte": "Conexão Tocantins",
       "data": "nov/2026",
-      "url": "https://abrampa.org.br/stf-vai-decidir-se-lei-que-enfraquece-o-licenciamento-ambiental-e-constitucional-abrampa-pede-julgamento-presencial/"
+      "url": "https://conexaoto.com.br/2026/11/26/mais-de-300-membros-do-mp-assinam-carta-ao-stf-alertando-para-os-riscos-da-nova-lei-de-licenciamento-ambiental"
+    },
+    {
+      "tag": "Tributário",
+      "titulo": "Ato Conjunto RFB/CGIBS 7/2026 prorroga o cronograma dos documentos fiscais eletrônicos do IBS e da CBS: para optantes do Simples Nacional, a NFS-e dos serviços em geral passa a destacar os novos tributos em 1º/1/2027, enquanto serviços de plataformas, transporte municipal e os demais documentos (como NF-e e NFC-e) ficam para 1º/3/2027; obrigações que venceriam em 1º/12/2026, como NFS-e de locações e NFGas, também foram adiadas para 2027",
+      "fonte": "Gaia Silva Gaede Advogados",
+      "data": "nov/2026",
+      "url": "https://gsga.com.br/pt/informativo/ato-conjunto-rfbcgibs-n-72026-prorroga-prazos-de-documentos-fiscais-eletronicos-do-ibs-e-da-cbs"
+    },
+    {
+      "tag": "Municípios",
+      "titulo": "Minas Reurb: em dez dias, o governo estadual realizou audiências públicas de regularização fundiária em cinco municípios — Campo do Meio, Cônego Marinho, Lontra, Igaratinga e Arcos —, etapa que identifica os núcleos urbanos informais e instaura a Reurb; desde 2023, o programa já entregou mais de 16 mil títulos em 168 municípios, beneficiando cerca de 48 mil pessoas",
+      "fonte": "Agência Minas",
+      "data": "nov/2026",
+      "url": "https://www.agenciaminas.mg.gov.br/noticia/em-dez-dias-governo-de-minas-realiza-audiencias-publicas-sobre-regularizacao-fundiaria-em-cinco-municipios"
     },
     {
       "tag": "Saneamento",
@@ -17,7 +31,7 @@
     },
     {
       "tag": "Clima",
-      "titulo": "INMET: El Niño atinge anomalia recorde de +2,47 °C na região Niño 3.4 em outubro, maior valor da série histórica para o mês, e o evento passa a ser classificado como muito forte, com alteração dos padrões de chuva e temperatura no Brasil e monitoramento contínuo recomendado",
+      "titulo": "INMET: El Niño atinge anomalia recorde de +2,47 °C na região Niño 3.4 em outubro, maior valor da série histórica para o mês, e o evento passa a ser classificado como muito forte; o 5º boletim do Painel El Niño prevê fase mais intensa de novembro a janeiro, com seca em avanço no Norte e Nordeste e chuvas acima da média no Sul",
       "fonte": "INMET",
       "data": "nov/2026",
       "url": "https://portal.inmet.gov.br/noticias/el-niño-atinge-anomalia-recorde-para-outubro"
@@ -28,20 +42,6 @@
       "fonte": "Confederação Nacional de Municípios",
       "data": "set/2026",
       "url": "https://cnm.org.br/storage/biblioteca/2026/Notas_Tecnicas/2026_NT_16_FIN_Sinter_CIB_preparacao_cadastro_imobiliarios_para_reforma_tributaria.pdf"
-    },
-    {
-      "tag": "Tributário",
-      "titulo": "Desde 1º de novembro, ME e EPP optantes do Simples Nacional são obrigadas a emitir a NFS-e de padrão nacional pelo Emissor Nacional (web ou API), conforme a Resolução CGSN 191/2026; municípios acompanham os documentos pelo Painel Municipal da NFS-e",
-      "fonte": "Fenacon",
-      "data": "out/2026",
-      "url": "https://fenacon.org.br/reforma-tributaria/simples-nacional-nfs-e-nacional-sera-obrigatoria-para-me-e-epp-a-partir-de-1o-de-novembro-de-2026/"
-    },
-    {
-      "tag": "Municípios",
-      "titulo": "Programa Minas Reurb avança em Ouro Fino (MG) com audiência pública no bairro Serrinha, etapa de identificação do núcleo urbano informal e instauração da Reurb; desde 2023, o programa estadual já emitiu mais de 16 mil títulos em 168 municípios",
-      "fonte": "Governo de Minas Gerais",
-      "data": "nov/2026",
-      "url": "https://desenvolvimento.mg.gov.br/noticias/audiencia-ouro-fino-minas-reurb"
     },
     {
       "tag": "Análise",
