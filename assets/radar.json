@@ -1,9 +1,16 @@
 {
-  "atualizado": "2026-11-30",
+  "atualizado": "2026-12-07",
   "itens": [
     {
       "tag": "Lei",
-      "titulo": "STF retira de pauta o julgamento das ADIs 7.913, 7.916 e 7.919 e da ADC 102, que começaria no plenário virtual em 27/11 e decidirá a constitucionalidade da Lei Geral do Licenciamento Ambiental (Lei 15.190/2025) e da Licença Ambiental Especial (Lei 15.300/2025); sem nova data marcada, a ABRAMPA entregou aos ministros carta assinada por 312 membros do Ministério Público pedindo julgamento presencial",
+      "titulo": "STF valida, por 6 a 3, a dispensa de alvarás e licenças prévias para atividades de baixo risco prevista na Lei da Liberdade Econômica (Lei 13.874/2019), ao julgar a ADI 6.528: a simplificação não elimina os deveres de proteção ambiental nem a fiscalização, e a aprovação tácita por decurso de prazo não se aplica ao licenciamento ambiental, que exige decisão expressa",
+      "fonte": "Consultor Jurídico (ConJur)",
+      "data": "dez/2026",
+      "url": "https://conjur.com.br/2026-dez-02/stf-valida-dispensa-de-alvara-ambiental-para-atividade-economica-de-baixo-risco/"
+    },
+    {
+      "tag": "Lei",
+      "titulo": "Segue sem nova data o julgamento das ADIs 7.913, 7.916 e 7.919 e da ADC 102, retiradas de pauta pelo STF, que decidirão a constitucionalidade da Lei Geral do Licenciamento Ambiental (Lei 15.190/2025) e da Licença Ambiental Especial (Lei 15.300/2025); a ABRAMPA entregou aos ministros carta assinada por 312 membros do Ministério Público pedindo julgamento presencial",
       "fonte": "Conexão Tocantins",
       "data": "nov/2026",
       "url": "https://conexaoto.com.br/2026/11/26/mais-de-300-membros-do-mp-assinam-carta-ao-stf-alertando-para-os-riscos-da-nova-lei-de-licenciamento-ambiental"
@@ -14,6 +21,13 @@
       "fonte": "Gaia Silva Gaede Advogados",
       "data": "nov/2026",
       "url": "https://gsga.com.br/pt/informativo/ato-conjunto-rfbcgibs-n-72026-prorroga-prazos-de-documentos-fiscais-eletronicos-do-ibs-e-da-cbs"
+    },
+    {
+      "tag": "Prazo",
+      "titulo": "Últimas semanas: pela LC 214/2025, Municípios que não são capitais devem integrar seus cadastros imobiliários ao Sinter/CIB até 31/12/2026; nota técnica da CNM orienta a preparação do cadastro e a atribuição do Código de Identificação do Bem",
+      "fonte": "Confederação Nacional de Municípios",
+      "data": "set/2026",
+      "url": "https://cnm.org.br/storage/biblioteca/2026/Notas_Tecnicas/2026_NT_16_FIN_Sinter_CIB_preparacao_cadastro_imobiliarios_para_reforma_tributaria.pdf"
     },
     {
       "tag": "Municípios",
@@ -31,24 +45,10 @@
     },
     {
       "tag": "Clima",
-      "titulo": "INMET: El Niño atinge anomalia recorde de +2,47 °C na região Niño 3.4 em outubro, maior valor da série histórica para o mês, e o evento passa a ser classificado como muito forte; o 5º boletim do Painel El Niño prevê fase mais intensa de novembro a janeiro, com seca em avanço no Norte e Nordeste e chuvas acima da média no Sul",
-      "fonte": "INMET",
-      "data": "nov/2026",
-      "url": "https://portal.inmet.gov.br/noticias/el-niño-atinge-anomalia-recorde-para-outubro"
-    },
-    {
-      "tag": "Prazo",
-      "titulo": "Reta final: pela LC 214/2025, Municípios que não são capitais devem integrar seus cadastros imobiliários ao Sinter/CIB até 31/12/2026; nota técnica da CNM orienta a preparação do cadastro e a atribuição do Código de Identificação do Bem",
-      "fonte": "Confederação Nacional de Municípios",
-      "data": "set/2026",
-      "url": "https://cnm.org.br/storage/biblioteca/2026/Notas_Tecnicas/2026_NT_16_FIN_Sinter_CIB_preparacao_cadastro_imobiliarios_para_reforma_tributaria.pdf"
-    },
-    {
-      "tag": "Análise",
-      "titulo": "IBGE divulga a primeira aproximação do Mapa dos Macrocompartimentos de Relevo do Brasil, baseado no Sistema Brasileiro de Classificação de Relevo: cinco classes, com a estreia da classe 'Montanhas' em mapa nacional e 'Superfícies Rebaixadas' cobrindo 47,9% do território — insumo novo para cartografia e análises territoriais",
-      "fonte": "MundoGEO",
-      "data": "nov/2026",
-      "url": "https://mundogeo.com/2026/11/03/ibge-lanca-mapa-com-novos-macrocompartimentos-de-relevo-do-brasil/"
+      "titulo": "Temporada de chuvas em curso: a Defesa Civil do estado do Rio de Janeiro monitora municípios atingidos por temporal no início de dezembro — lembrete da importância de planos de contingência municipais e do acompanhamento dos alertas do Cemaden no verão",
+      "fonte": "Agência Brasil",
+      "data": "dez/2026",
+      "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/defesa-civil-do-rio-monitora-municipios-atingidos-por-temporal"
     }
   ]
 }
