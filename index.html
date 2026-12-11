@@ -285,23 +285,13 @@
     .foot-contact svg{flex:none;margin-top:3px;color:#7ee2a8}
     .foot-cnpj{margin-top:10px;font-size:.8rem;color:#8296b0;font-variant-numeric:tabular-nums}
     .copyright{text-align:center;padding-top:24px;font-size:.8rem;color:#6b7f99}
-    /* ============ MARCA D'ÁGUA DO LOGOTIPO (seções azul-escuras) ============ */
-    /* Logo JM a 20% nas laterais vazias: só aparece quando sobra espaço ao lado do conteúdo (some em telas menores e no celular) */
+    /* ============ MARCA D'ÁGUA DO EMBLEMA (seções azul-escuras) ============ */
+    /* Emblema JM a 10%, vários espalhados; o script "Marca d'água" (fim da página) posiciona cada um só nos espaços vazios */
     .hero,.method,.contact,footer{isolation:isolate}
     .method,.contact,footer{position:relative}
-    .wm-jm{display:none;position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
-      --wm-c:min(1720px,94%);--wm-top:40px;--wm-bot:40px;--wm-max:520px;
-      --wm-free:calc((100% - var(--wm-c)) / 2);
-      --wm-w:clamp(0px,calc(var(--wm-free) - 96px),var(--wm-max))}
-    .wm-jm::before,.wm-jm::after{content:"";position:absolute;top:var(--wm-top);bottom:var(--wm-bot);width:var(--wm-w);
-      background:url("assets/assets/logo-jm-marca-dagua.png") center/contain no-repeat;opacity:.2}
-    .wm-jm::before{left:calc((var(--wm-free) - var(--wm-w)) / 2)}
-    .wm-jm::after{right:calc((var(--wm-free) - var(--wm-w)) / 2)}
-    .hero .wm-jm{--wm-c:min(1060px,94%);--wm-top:130px}
-    .contact .wm-jm{--wm-top:48px;--wm-bot:48px}
-    footer .wm-jm{--wm-top:32px;--wm-bot:32px}
-    @media(min-width:1530px){.hero .wm-jm{display:block}}
-    @media(min-width:2150px){.method .wm-jm,.contact .wm-jm,footer .wm-jm{display:block}}
+    .wm-jm{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.1}
+    .wm-jm i{position:absolute;background:url("assets/assets/logo-jm-emblema-marca-dagua.png") center/contain no-repeat}
+    @media print{.wm-jm{display:none}}
     /* ============ WHATSAPP ============ */
     .wa-float{position:fixed;right:22px;bottom:22px;z-index:70;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.5);transition:.3s;animation:waPulse 2.6s infinite}
     .wa-float:hover{transform:scale(1.1)}
@@ -1657,6 +1647,121 @@
 
   /* Ano no rodapé */
   document.getElementById("ano").textContent = new Date().getFullYear();
+</script>
+<script>
+  /* ====== Marca d'água: emblema JM espalhado nas seções azul-escuras ======
+     Posiciona emblemas (10% de opacidade, via CSS .wm-jm) só onde não há texto,
+     card, botão, ícone, formulário ou borda. Refaz ao mudar o tamanho da tela. */
+  (function () {
+    var secs = ["#inicio", "#metodo", "#contato", "footer"]
+      .map(function (q) { return document.querySelector(q); })
+      .filter(function (el) { return el && el.querySelector(".wm-jm"); });
+    if (!secs.length) return;
+
+    function rand(seed) { /* aleatório com semente: mesmo desenho a cada visita */
+      return function () {
+        seed = seed + 0x6D2B79F5 | 0;
+        var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    function alpha(c) {
+      if (!c || c === "transparent") return 0;
+      var m = c.match(/rgba?\(([^)]+)\)/); if (!m) return 1;
+      var p = m[1].split(/[ ,\/]+/).filter(Boolean);
+      return p.length > 3 ? parseFloat(p[3]) : 1;
+    }
+    var SOLID = /^(IMG|svg|INPUT|SELECT|TEXTAREA|BUTTON|IFRAME|VIDEO|CANVAS)$/;
+
+    function obstacles(sec, box, pad) {
+      var out = [], range = document.createRange();
+      function lift(el) { /* blocos .reveal sobem 26 px ao aparecer: usa a posição final */
+        var rv = el && el.closest(".reveal");
+        if (!rv) return 0;
+        var m = getComputedStyle(rv).transform.match(/matrix\(([^)]+)\)/);
+        return m ? parseFloat(m[1].split(",")[5]) || 0 : 0;
+      }
+      function add(r, el) {
+        if (r.width < 1 || r.height < 1) return;
+        var dy = lift(el);
+        out.push([r.left - box.left - pad, r.top - box.top - pad - dy, r.right - box.left + pad, r.bottom - box.top + pad - dy]);
+      }
+      var tw = document.createTreeWalker(sec, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          return n.nodeType === 1 && n.classList && n.classList.contains("wm-jm") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var n;
+      while ((n = tw.nextNode())) {
+        if (n.nodeType === 3) {
+          if (!n.nodeValue.trim()) continue;
+          range.selectNodeContents(n);
+          add(range.getBoundingClientRect(), n.parentElement); /* bloco do texto inteiro, não linha a linha */
+          continue;
+        }
+        var cs = getComputedStyle(n);
+        if (cs.display === "none" || cs.visibility === "hidden") continue;
+        var r = n.getBoundingClientRect();
+        if (SOLID.test(n.tagName) || cs.backgroundImage !== "none" || alpha(cs.backgroundColor) > .02 || cs.boxShadow !== "none") { add(r, n); continue; }
+        if (/^inline/.test(cs.display) && n.textContent.trim()) { add(r, n); continue; } /* selos e rótulos com traço/ícone decorativo */
+        /* só a borda (ex.: linha do rodapé), sem bloquear o vazio de dentro */
+        var bt = parseFloat(cs.borderTopWidth), bb = parseFloat(cs.borderBottomWidth), bl = parseFloat(cs.borderLeftWidth), br = parseFloat(cs.borderRightWidth);
+        if (bt) add({left: r.left, right: r.right, top: r.top, bottom: r.top + bt, width: r.width, height: bt}, n);
+        if (bb) add({left: r.left, right: r.right, top: r.bottom - bb, bottom: r.bottom, width: r.width, height: bb}, n);
+        if (bl) add({left: r.left, right: r.left + bl, top: r.top, bottom: r.bottom, width: bl, height: r.height}, n);
+        if (br) add({left: r.right - br, right: r.right, top: r.top, bottom: r.bottom, width: br, height: r.height}, n);
+      }
+      return out;
+    }
+
+    function draw(sec, idx) {
+      var wm = sec.querySelector(".wm-jm"), box = sec.getBoundingClientRect();
+      var W = box.width, H = box.height;
+      if (W < 50 || H < 50) { wm.innerHTML = ""; return; }
+      var small = W < 700;
+      var pad = small ? 14 : 22, minS = small ? 30 : 46, maxS = small ? 46 : 84, gap = small ? 30 : 66, edge = 10;
+      var obs = obstacles(sec, box, pad);
+      if (sec.id === "inicio") { /* faixa do Radar + cabeçalho fixo sobre o topo */
+        var hd = document.getElementById("header");
+        obs.push([-1e4, -1e4, 1e4, 36 + (hd ? hd.offsetHeight : 74) + 12 + pad]);
+      }
+      var rnd = rand(9173 + idx * 7919 + Math.round(W)), placed = [];
+      var tries = Math.min(5000, Math.max(600, W * H / 450));
+      for (var t = 0; t < tries; t++) {
+        var s = minS + (maxS - minS) * Math.pow(rnd(), 1.6);
+        var x = edge + rnd() * (W - s - 2 * edge), y = edge + rnd() * (H - s - 2 * edge);
+        var ok = true, i;
+        for (i = 0; i < obs.length && ok; i++) {
+          var o = obs[i];
+          if (x < o[2] && x + s > o[0] && y < o[3] && y + s > o[1]) ok = false;
+        }
+        for (i = 0; i < placed.length && ok; i++) {
+          var q = placed[i], dx = (x + s / 2) - (q[0] + q[2] / 2), dy = (y + s / 2) - (q[1] + q[2] / 2), md = (s + q[2]) / 2 + gap;
+          if (dx * dx + dy * dy < md * md) ok = false;
+        }
+        if (ok) placed.push([x, y, s]);
+      }
+      var html = "";
+      placed.forEach(function (p) {
+        html += '<i style="left:' + p[0].toFixed(1) + 'px;top:' + p[1].toFixed(1) + 'px;width:' + p[2].toFixed(1) + 'px;height:' + p[2].toFixed(1) + 'px"></i>';
+      });
+      wm.innerHTML = html;
+    }
+
+    var timer = 0;
+    function all() { secs.forEach(draw); }
+    function soon() { clearTimeout(timer); timer = setTimeout(all, 120); }
+    all();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+    window.addEventListener("load", soon);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(soon);
+      secs.forEach(function (s) { ro.observe(s); });
+    } else {
+      window.addEventListener("resize", soon);
+    }
+  })();
 </script>
 </body>
 </html>
