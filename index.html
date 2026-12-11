@@ -285,6 +285,23 @@
     .foot-contact svg{flex:none;margin-top:3px;color:#7ee2a8}
     .foot-cnpj{margin-top:10px;font-size:.8rem;color:#8296b0;font-variant-numeric:tabular-nums}
     .copyright{text-align:center;padding-top:24px;font-size:.8rem;color:#6b7f99}
+    /* ============ MARCA D'ÁGUA DO LOGOTIPO (seções azul-escuras) ============ */
+    /* Logo JM a 20% nas laterais vazias: só aparece quando sobra espaço ao lado do conteúdo (some em telas menores e no celular) */
+    .hero,.method,.contact,footer{isolation:isolate}
+    .method,.contact,footer{position:relative}
+    .wm-jm{display:none;position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+      --wm-c:min(1720px,94%);--wm-top:40px;--wm-bot:40px;--wm-max:520px;
+      --wm-free:calc((100% - var(--wm-c)) / 2);
+      --wm-w:clamp(0px,calc(var(--wm-free) - 96px),var(--wm-max))}
+    .wm-jm::before,.wm-jm::after{content:"";position:absolute;top:var(--wm-top);bottom:var(--wm-bot);width:var(--wm-w);
+      background:url("assets/assets/logo-jm-marca-dagua.png") center/contain no-repeat;opacity:.2}
+    .wm-jm::before{left:calc((var(--wm-free) - var(--wm-w)) / 2)}
+    .wm-jm::after{right:calc((var(--wm-free) - var(--wm-w)) / 2)}
+    .hero .wm-jm{--wm-c:min(1060px,94%);--wm-top:130px}
+    .contact .wm-jm{--wm-top:48px;--wm-bot:48px}
+    footer .wm-jm{--wm-top:32px;--wm-bot:32px}
+    @media(min-width:1530px){.hero .wm-jm{display:block}}
+    @media(min-width:2150px){.method .wm-jm,.contact .wm-jm,footer .wm-jm{display:block}}
     /* ============ WHATSAPP ============ */
     .wa-float{position:fixed;right:22px;bottom:22px;z-index:70;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.5);transition:.3s;animation:waPulse 2.6s infinite}
     .wa-float:hover{transform:scale(1.1)}
@@ -400,6 +417,7 @@
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="inicio">
+  <span class="wm-jm" aria-hidden="true"></span>
   <div class="container hero-inner">
     <span class="hero-badge"><span class="dot"></span> Engenharia · Geotecnologia · Meio Ambiente — atuação em todo o Brasil</span>
     <h1>Inteligência territorial e ambiental para <em>governos e empresas</em> decidirem com segurança.</h1>
@@ -767,6 +785,7 @@
 
 <!-- ================= MÉTODO ================= -->
 <section class="method" id="metodo">
+  <span class="wm-jm" aria-hidden="true"></span>
   <div class="container">
     <div class="center reveal">
       <span class="eyebrow" style="justify-content:center;color:#7ee2a8">Como trabalhamos</span>
@@ -857,6 +876,7 @@
 
 <!-- ================= CONTATO ================= -->
 <section class="contact" id="contato">
+  <span class="wm-jm" aria-hidden="true"></span>
   <div class="container">
     <div class="center reveal">
       <span class="eyebrow" style="justify-content:center;color:#7ee2a8">Contato</span>
@@ -1453,6 +1473,7 @@
 
 <!-- ================= FOOTER ================= -->
 <footer>
+  <span class="wm-jm" aria-hidden="true"></span>
   <div class="container">
     <div class="foot-grid">
       <div>
