@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-07",
+  "atualizado": "2026-12-14",
   "itens": [
     {
       "tag": "Lei",
@@ -16,6 +16,20 @@
       "url": "https://conexaoto.com.br/2026/11/26/mais-de-300-membros-do-mp-assinam-carta-ao-stf-alertando-para-os-riscos-da-nova-lei-de-licenciamento-ambiental"
     },
     {
+      "tag": "Clima",
+      "titulo": "6º boletim do Painel El Niño (INPE, INMET, ANA, Cemaden, SGB, Sedec e Censipam): 100% de probabilidade de El Niño entre dezembro de 2026 e fevereiro de 2027, com 79% de chance de intensidade muito forte e persistência ao menos até o outono; chuva normal a acima da média no Sul e Sudeste (abaixo no centro-sul do RS), chuva abaixo da média no Norte e Nordeste, temperaturas acima da média na maior parte do país e alerta para rios baixos e risco de fogo na Amazônia Legal",
+      "fonte": "Instituto Nacional de Pesquisas Espaciais (INPE)",
+      "data": "dez/2026",
+      "url": "https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias/painel-el-nino-2026-2027-sexto-boletim-sobre-o-monitoramento-do-fenomeno-no-brasil-e-publicado"
+    },
+    {
+      "tag": "Saneamento",
+      "titulo": "ANA publica a Norma de Referência 17/2026 (Resolução ANA 309/2026), com diretrizes para o reúso não potável de efluentes tratados de esgoto: reguladores devem selecionar municípios com potencial, prestadores elaboram estudos de viabilidade técnico-econômica e titulares incluem metas de reúso no planejamento e nos contratos; vigência a partir de 4/1/2027 e verificação do cumprimento a partir de 20/5/2029",
+      "fonte": "Agência Nacional de Águas e Saneamento Básico (ANA)",
+      "data": "nov/2026",
+      "url": "https://www.gov.br/ana/pt-br/assuntos/noticias-e-eventos/noticias/ana-publica-norma-de-referencia-sobre-reuso-nao-potavel-de-agua"
+    },
+    {
       "tag": "Tributário",
       "titulo": "Ato Conjunto RFB/CGIBS 7/2026 prorroga o cronograma dos documentos fiscais eletrônicos do IBS e da CBS: para optantes do Simples Nacional, a NFS-e dos serviços em geral passa a destacar os novos tributos em 1º/1/2027, enquanto serviços de plataformas, transporte municipal e os demais documentos (como NF-e e NFC-e) ficam para 1º/3/2027; obrigações que venceriam em 1º/12/2026, como NFS-e de locações e NFGas, também foram adiadas para 2027",
       "fonte": "Gaia Silva Gaede Advogados",
@@ -24,7 +38,7 @@
     },
     {
       "tag": "Prazo",
-      "titulo": "Últimas semanas: pela LC 214/2025, Municípios que não são capitais devem integrar seus cadastros imobiliários ao Sinter/CIB até 31/12/2026; nota técnica da CNM orienta a preparação do cadastro e a atribuição do Código de Identificação do Bem",
+      "titulo": "Reta final: pela LC 214/2025, Municípios que não são capitais devem integrar seus cadastros imobiliários ao Sinter/CIB até 31/12/2026; nota técnica da CNM orienta a preparação do cadastro e a atribuição do Código de Identificação do Bem",
       "fonte": "Confederação Nacional de Municípios",
       "data": "set/2026",
       "url": "https://cnm.org.br/storage/biblioteca/2026/Notas_Tecnicas/2026_NT_16_FIN_Sinter_CIB_preparacao_cadastro_imobiliarios_para_reforma_tributaria.pdf"
@@ -35,20 +49,6 @@
       "fonte": "Agência Minas",
       "data": "nov/2026",
       "url": "https://www.agenciaminas.mg.gov.br/noticia/em-dez-dias-governo-de-minas-realiza-audiencias-publicas-sobre-regularizacao-fundiaria-em-cinco-municipios"
-    },
-    {
-      "tag": "Saneamento",
-      "titulo": "Resolução ANA 312/2026 (DOU de 11/11) orienta a retirada do PIS/Cofins das tarifas de água e esgoto diante da reforma tributária: se o regulador local não publicar tabelas desoneradas até 15 de novembro, vale a trava de 9,25%, com diferenças recompostas depois por reequilíbrio ou compensação",
-      "fonte": "Agência iNFRA",
-      "data": "nov/2026",
-      "url": "https://agenciainfra.com/blog/tributaria-ana-preve-trava-de-retirada-de-pis-cofins-de-tarifa/"
-    },
-    {
-      "tag": "Clima",
-      "titulo": "Temporada de chuvas em curso: a Defesa Civil do estado do Rio de Janeiro monitora municípios atingidos por temporal no início de dezembro — lembrete da importância de planos de contingência municipais e do acompanhamento dos alertas do Cemaden no verão",
-      "fonte": "Agência Brasil",
-      "data": "dez/2026",
-      "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/defesa-civil-do-rio-monitora-municipios-atingidos-por-temporal"
     }
   ]
 }
